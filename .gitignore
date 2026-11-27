@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+*.local
+node_modules/
+dist/
+
+# 手元で展開した元の Excel マクロ。Web アプリの実行には不要
+reference/空白追加君_ver.1.5.0/

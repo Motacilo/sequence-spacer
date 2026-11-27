@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>空白追加君</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>空白追加君</h1>
+    <p class="lead">テキストファイルをこのページへドロップすると、空白を入れた配列と、サイクルごとの手順を、2つのテキストファイルで保存します。右端が C 末端側、サイクル1です。</p>
+    <p id="drop-hint" class="drop-hint">sequence_example.txt のような、1行1配列のテキストをドロップしてください。</p>
+
+    <label for="input">ペプチド配列（1行に1本）</label>
+    <textarea id="input" rows="12" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="soft"></textarea>
+
+    <div class="groups">
+      <label>室温ダブル
+        <input id="double" value="Rr" spellcheck="false" autocomplete="off">
+      </label>
+      <label>室温シングル
+        <input id="single" value="CcHh5" spellcheck="false" autocomplete="off">
+      </label>
+    </div>
+    <p class="hint">ここに書いた文字だけを特別な手順にします。それ以外は通常手順で、アミノ酸が違っても同じサイクルに載せられます。行内の空白は無視します。</p>
+    <p id="overlap" class="note" hidden></p>
+
+    <div class="actions">
+      <button id="convert" type="button">変換する</button>
+      <button id="download" type="button" disabled>2つのテキストをダウンロード</button>
+      <button id="sample" type="button">サンプルを入れる</button>
+    </div>
+    <p id="status" role="status"></p>
+
+    <div id="result" hidden>
+      <ul class="legend">
+        <li><i class="swatch d"></i>室温ダブル</li>
+        <li><i class="swatch s"></i>室温シングル</li>
+        <li><i class="swatch n"></i>通常</li>
+        <li><i class="swatch gap"></i>待機</li>
+      </ul>
+      <div id="preview" class="sheet"></div>
+      <h2>サイクル手順</h2>
+      <pre id="schedule"></pre>
+    </div>
+  </main>
+  <script src="spacer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
